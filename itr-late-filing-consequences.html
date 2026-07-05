@@ -1,0 +1,351 @@
+<!-- ============================================================
+     PRESENTATION ENGINE TEMPLATE
+     Copy this file to .lavish/<name>.html and fill in the CONTENT
+     sections. Everything in <head>, the <style> block, the Mermaid
+     classDefs, and the mermaid.initialize config is FIXED — do not
+     restyle it per flow. Only replace the marked CONTENT regions.
+     ============================================================ -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Happens If You File Your ITR Late — AY 2026-27</title>
+
+<!-- FIXED: CDN stack — Tailwind v4 + DaisyUI v5 + Inter -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5.5.19/daisyui.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5.5.19/themes.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.2.4/dist/index.global.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- FIXED: theme + layout-safety CSS (Stripe/Linear corporate aesthetic) -->
+<style>
+  :root {
+    --accent: #635bff;        /* single restrained accent */
+    --accent-soft: #f4f3ff;
+    --branch: #b45309;        /* decision / branch text */
+    --ink: #1a1a2e;
+    --muted: #5b6472;
+    --line: #e7e8ee;
+    /* Per-flow variant colors: define one per region/track/variant and
+       reuse consistently in pills AND diagram classDefs. Examples: */
+    --track-a: #635bff;
+    --track-b: #0d9488;
+  }
+  html, body { background: #fbfbfd; }
+  body {
+    font-family: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  :where(.grid, .flex) > * { min-width: 0; }
+  :where(p, h1, h2, h3, h4, li, td, th, .badge) { overflow-wrap: anywhere; }
+  :where(img, svg) { max-width: 100%; height: auto; }
+
+  .rf-shell { max-width: 1160px; }
+  .rf-card {
+    background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 1px 3px rgba(16,24,40,.03);
+  }
+  .rf-diagram-wrap {
+    background:
+      radial-gradient(circle at 1px 1px, #e9eaf0 1px, transparent 0) 0 0 / 22px 22px,
+      #fff;
+    border: 1px solid var(--line); border-radius: 16px; overflow-x: auto;
+  }
+  .rf-diagram-wrap .mermaid { display: flex; justify-content: center; min-width: 520px; }
+  .rf-eyebrow { letter-spacing: .14em; font-weight: 600; font-size: .70rem; }
+  .rf-accentbar { height: 4px; border-radius: 4px 4px 0 0; }
+  .region-pill {
+    display: inline-flex; align-items: center; gap: .4rem;
+    font-weight: 600; font-size: .72rem; line-height: 1;
+    padding: .35rem .6rem; border-radius: 999px; border: 1px solid transparent;
+  }
+  .dot { width: .5rem; height: .5rem; border-radius: 999px; display: inline-block; }
+  .step-num {
+    font-weight: 800; font-size: .8rem; letter-spacing: .02em;
+    width: 2.1rem; height: 2.1rem; border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--accent-soft); color: var(--accent); border: 1px solid #e2e0ff;
+  }
+  .kv-label { font-size: .68rem; letter-spacing: .08em; font-weight: 600; color: var(--muted); text-transform: uppercase; }
+  .cta-chip {
+    display: inline-flex; align-items: center; gap: .35rem;
+    font-weight: 600; font-size: .78rem; padding: .3rem .6rem;
+    border-radius: 8px; background: #f6f7f9; border: 1px solid var(--line);
+  }
+  .legend-chip { display:inline-flex; align-items:center; gap:.5rem; font-size:.8rem; font-weight:500; color: var(--muted); }
+  .legend-swatch { width:1.1rem; height:1.1rem; border-radius:5px; border:1.5px solid; }
+
+  /* CONTENT: small helper for the exemption-limit table (Step 1) */
+  .rf-table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+  .rf-table th { text-align: left; font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 0 .5rem .5rem 0; border-bottom: 1px solid var(--line); }
+  .rf-table td { padding: .55rem .5rem; border-bottom: 1px solid var(--line); }
+  .rf-table tr:last-child td { border-bottom: none; }
+</style>
+
+<main class="rf-shell mx-auto px-5 sm:px-8 py-10 sm:py-14">
+
+  <!-- ========= CONTENT: 1. HEADER ========= -->
+  <header class="mb-10">
+    <div class="rf-eyebrow uppercase" style="color:var(--accent)">Indian Income Tax · FY 2025-26 (AY 2026-27)</div>
+    <h1 class="mt-2 text-3xl sm:text-[2.6rem] font-extrabold tracking-tight leading-[1.2] pb-1">What happens if you file your ITR late — or not at all</h1>
+    <p class="mt-3 text-base sm:text-lg max-w-2xl" style="color:var(--muted)">A quick self-check: whether you must file, what the late fee actually costs, and what breaks if you miss the final window.</p>
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <span class="region-pill" style="background:#f4f3ff;color:var(--track-a);border-color:#e2e0ff"><span class="dot" style="background:var(--track-a)"></span>New Regime</span>
+      <span class="region-pill" style="background:#f0fdfa;color:var(--track-b);border-color:#ccfbf1"><span class="dot" style="background:var(--track-b)"></span>Old Regime</span>
+    </div>
+  </header>
+
+  <!-- ========= CONTENT: 2. AT-A-GLANCE STATS ========= -->
+  <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-12">
+    <div class="rf-card p-4 sm:p-5">
+      <div class="text-2xl sm:text-3xl font-extrabold" style="color:var(--accent)">₹1,000</div>
+      <div class="mt-1 text-sm font-medium" style="color:var(--muted)">Sec 234F fee if total income ≤ ₹5 lakh</div>
+    </div>
+    <div class="rf-card p-4 sm:p-5">
+      <div class="text-2xl sm:text-3xl font-extrabold" style="color:var(--accent)">₹5,000</div>
+      <div class="mt-1 text-sm font-medium" style="color:var(--muted)">Sec 234F fee if total income &gt; ₹5 lakh</div>
+    </div>
+    <div class="rf-card p-4 sm:p-5">
+      <div class="text-2xl sm:text-3xl font-extrabold" style="color:var(--accent)">31 Dec 2026</div>
+      <div class="mt-1 text-sm font-medium" style="color:var(--muted)">Last date to file a belated return (Sec 139(4))</div>
+    </div>
+    <div class="rf-card p-4 sm:p-5">
+      <div class="text-2xl sm:text-3xl font-extrabold" style="color:var(--accent)">25–70%</div>
+      <div class="mt-1 text-sm font-medium" style="color:var(--muted)">Extra tax if even that deadline is missed (ITR-U, Sec 139(8A))</div>
+    </div>
+  </section>
+
+  <!-- ========= CONTENT: 4. PER-STEP DETAIL CARDS ========= -->
+  <section class="mb-12">
+    <h2 class="text-xl sm:text-2xl font-bold tracking-tight mb-1">The 3 checks, one at a time</h2>
+    <p class="text-sm mb-6" style="color:var(--muted)">Work through these first — the self-check further down refers back to them.</p>
+    <div class="grid md:grid-cols-3 gap-4 sm:gap-5 items-stretch">
+
+      <article class="rf-card p-5 sm:p-6 flex flex-col">
+        <div class="flex items-start gap-3 mb-4" style="min-height:4.25rem">
+          <span class="step-num">1</span>
+          <div>
+            <h3 class="font-bold text-lg leading-tight">Find your exemption limit</h3>
+            <div class="mt-1 flex flex-wrap gap-1.5">
+              <span class="region-pill" style="background:#f4f3ff;color:var(--track-a);border-color:#e2e0ff;font-size:.66rem;padding:.2rem .5rem"><span class="dot" style="background:var(--track-a);width:.4rem;height:.4rem"></span>New</span>
+              <span class="region-pill" style="background:#f0fdfa;color:var(--track-b);border-color:#ccfbf1;font-size:.66rem;padding:.2rem .5rem"><span class="dot" style="background:var(--track-b);width:.4rem;height:.4rem"></span>Old</span>
+            </div>
+          </div>
+        </div>
+        <table class="rf-table text-sm">
+          <thead><tr><th>Regime / age</th><th>Limit</th></tr></thead>
+          <tbody>
+            <tr><td>New Regime, any age</td><td class="font-semibold">₹4 lakh</td></tr>
+            <tr><td>Old Regime, below 60</td><td class="font-semibold">₹2.5 lakh</td></tr>
+            <tr><td>Old Regime, 60–80</td><td class="font-semibold">₹3 lakh</td></tr>
+            <tr><td>Old Regime, above 80</td><td class="font-semibold">₹5 lakh</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="rf-card p-5 sm:p-6 flex flex-col">
+        <div class="flex items-start gap-3 mb-4" style="min-height:4.25rem">
+          <span class="step-num">2</span>
+          <div>
+            <h3 class="font-bold text-lg leading-tight">Check the triggers</h3>
+            <div class="mt-1 flex flex-wrap gap-1.5"><span class="cta-chip">Applies even below the limit</span></div>
+          </div>
+        </div>
+        <div class="text-sm">
+          <p style="color:var(--muted)">Filing is required this year even if your income is below the limit, if <em>any one</em> of these happened:</p>
+          <ul class="mt-2 space-y-1.5" style="color:var(--muted)">
+            <li>• ₹1 crore+ deposited in a current a/c (or ₹50 lakh+ in savings)</li>
+            <li>• ₹2 lakh+ spent on foreign travel</li>
+            <li>• ₹1 lakh+ paid in electricity bills</li>
+            <li>• Held a foreign bank account or foreign asset</li>
+            <li>• Business turnover &gt; ₹60 lakh, or professional income &gt; ₹10 lakh</li>
+            <li>• TDS/TCS deducted ₹25,000+ (₹50,000+ if senior citizen)</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="rf-card p-5 sm:p-6 flex flex-col">
+        <div class="flex items-start gap-3 mb-4" style="min-height:4.25rem">
+          <span class="step-num">3</span>
+          <div>
+            <h3 class="font-bold text-lg leading-tight">Know the late fee</h3>
+            <div class="mt-1 flex flex-wrap gap-1.5"><span class="cta-chip">Flat fee — same for both regimes</span></div>
+          </div>
+        </div>
+        <div class="space-y-3 text-sm">
+          <div class="flex flex-col gap-0.5 rounded-lg px-3 py-2" style="background:#f6f7f9">
+            <span style="color:var(--muted)">Total income ≤ ₹5 lakh</span>
+            <span class="font-bold text-base" style="color:var(--ink)">₹1,000</span>
+          </div>
+          <div class="flex flex-col gap-0.5 rounded-lg px-3 py-2" style="background:#f6f7f9">
+            <span style="color:var(--muted)">Total income &gt; ₹5 lakh</span>
+            <span class="font-bold text-base" style="color:var(--ink)">₹5,000</span>
+          </div>
+          <p style="color:var(--muted)">Only applies if you file a belated return (Sec 139(4)) by <strong style="color:var(--ink)">31 December 2026</strong>.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ========= CONTENT (optional): 5. CONVENTIONS CALLOUT (bridges Step cards -> self-check) ========= -->
+  <section class="rf-card overflow-hidden mb-12">
+    <div class="rf-accentbar" style="background:var(--accent)"></div>
+    <div class="p-5 sm:p-6 text-sm" style="color:var(--muted)">
+      <strong style="color:var(--ink)">Got your numbers from Steps 1–3 above?</strong> Now use the 3 questions below to see exactly where you personally stand — no need to re-read the sections, just answer Yes or No.
+    </div>
+  </section>
+
+  <!-- ========= CONTENT: 6. SIMPLE 3-QUESTION SELF-CHECK (plain language, no diagram notation) ========= -->
+  <section class="mb-12">
+    <div class="flex items-center gap-3 mb-4">
+      <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Answer 3 questions to find out where you stand</h2>
+    </div>
+    <div class="rf-diagram-wrap p-4 sm:p-8">
+      <div class="max-w-2xl mx-auto space-y-3">
+
+        <div class="rf-card p-5 sm:p-6 text-center" style="border-color:var(--accent);border-width:2px">
+          <div class="rf-eyebrow" style="color:var(--accent)">QUESTION 1</div>
+          <p class="mt-1 text-base sm:text-lg font-semibold">Is your income below your excemption limit (Step 1), <br/> <u>and</u> no triggers (Step 2) apply to you this year?</p>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div class="rf-card p-4 text-center" style="border-color:#10b981;background:#ecfdf5">
+            <div class="font-bold" style="color:#065f46">✅ Yes, to both</div>
+            <p class="mt-1 text-sm" style="color:#065f46">You don't have to file — and there's no penalty, even if you never file.</p>
+          </div>
+          <div class="rf-card p-4 text-center" style="border-color:#f59e0b;background:#fff7ed">
+            <div class="font-bold" style="color:#7c2d12">❌ No — filing is mandatory</div>
+            <p class="mt-1 text-sm" style="color:#7c2d12">Go to Question 2 below ↓</p>
+          </div>
+        </div>
+
+        <div class="text-center text-xl" style="color:var(--muted)">↓</div>
+
+        <div class="rf-card p-5 sm:p-6 text-center" style="border-color:var(--accent);border-width:2px">
+          <div class="rf-eyebrow" style="color:var(--accent)">QUESTION 2</div>
+          <p class="mt-1 text-base sm:text-lg font-semibold">Did you file by your due date? (31 Jul / 31 Aug / 31 Oct 2026, depending on your ITR form)</p>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div class="rf-card p-4 text-center" style="border-color:#10b981;background:#ecfdf5">
+            <div class="font-bold" style="color:#065f46">✅ Yes, filed on time</div>
+            <p class="mt-1 text-sm" style="color:#065f46">No penalty. You're done.</p>
+          </div>
+          <div class="rf-card p-4 text-center" style="border-color:#f59e0b;background:#fff7ed">
+            <div class="font-bold" style="color:#7c2d12">❌ No, not yet</div>
+            <p class="mt-1 text-sm" style="color:#7c2d12">Go to Question 3 below ↓</p>
+          </div>
+        </div>
+
+        <div class="text-center text-xl" style="color:var(--muted)">↓</div>
+
+        <div class="rf-card p-5 sm:p-6 text-center" style="border-color:var(--accent);border-width:2px">
+          <div class="rf-eyebrow" style="color:var(--accent)">QUESTION 3</div>
+          <p class="mt-1 text-base sm:text-lg font-semibold">Will you file by 31 December 2026 — the last date for a belated return?</p>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div class="rf-card p-4 text-center" style="border-color:#f59e0b;background:#fff7ed">
+            <div class="font-bold" style="color:#7c2d12">⚠️ Yes, before 31 Dec 2026</div>
+            <p class="mt-1 text-sm" style="color:#7c2d12">You'll pay the Section 234F fee (₹1,000 or ₹5,000 — see Step 3) plus Section 234A interest (1% per month on unpaid tax).</p>
+          </div>
+          <div class="rf-card p-4 text-center" style="border-color:#e11d48;background:#fff1f2">
+            <div class="font-bold" style="color:#881337">🛑 No, missed that too</div>
+            <p class="mt-1 text-sm" style="color:#881337">You can't file a normal return anymore. Only option: Updated Return (ITR-U) with 25–70% extra tax.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <p class="mt-3 text-sm" style="color:var(--muted)">Most people land on "you're safe" or a small Section 234F fee — the costly outcome only hits if 31 December is missed too.</p>
+  </section>
+
+  <!-- ========= CONTENT: 7. BRANCH POINTS & EDGE CASES GRID ========= -->
+  <section class="mb-12">
+    <h2 class="text-xl sm:text-2xl font-bold tracking-tight mb-1">Beyond the ₹1,000–₹5,000 fee — what else is at stake</h2>
+    <p class="text-sm mb-6" style="color:var(--muted)">The 234F fee is small on paper. These are the consequences people usually don't see coming.</p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+
+      <div class="rf-card overflow-hidden">
+        <div class="rf-accentbar" style="background:#e11d48"></div>
+        <div class="p-5">
+          <div class="flex items-center gap-2 mb-2"><span class="badge badge-error badge-soft font-semibold">Risk</span></div>
+          <h3 class="font-bold text-[15px]">Interest keeps adding up (Section 234A)</h3>
+          <p class="mt-1.5 text-sm" style="color:var(--muted)">1% per month on any unpaid tax — separate from the flat 234F fee, and often the bigger cost the longer you wait.</p>
+        </div>
+      </div>
+
+      <div class="rf-card overflow-hidden">
+        <div class="rf-accentbar" style="background:#e11d48"></div>
+        <div class="p-5">
+          <div class="flex items-center gap-2 mb-2"><span class="badge badge-error badge-soft font-semibold">Risk</span></div>
+          <h3 class="font-bold text-[15px]">Miss 31 Dec 2026 too → costlier fix only</h3>
+          <p class="mt-1.5 text-sm" style="color:var(--muted)">You can no longer file a normal or belated return. Your only route becomes an Updated Return (ITR-U, Sec 139(8A)) — with 25%/50%/60%/70% extra tax depending on how late, within 4 years.</p>
+        </div>
+      </div>
+
+      <div class="rf-card overflow-hidden">
+        <div class="rf-accentbar" style="background:#e11d48"></div>
+        <div class="p-5">
+          <div class="flex items-center gap-2 mb-2"><span class="badge badge-error badge-soft font-semibold">Risk</span></div>
+          <h3 class="font-bold text-[15px]">Losses can't be carried forward (Section 80)</h3>
+          <p class="mt-1.5 text-sm" style="color:var(--muted)">Business or capital losses from a year filed late cannot be carried forward to offset future years' tax — even though the late fee itself is small.</p>
+        </div>
+      </div>
+
+      <div class="rf-card overflow-hidden">
+        <div class="rf-accentbar" style="background:#e11d48"></div>
+        <div class="p-5">
+          <div class="flex items-center gap-2 mb-2"><span class="badge badge-error badge-soft font-semibold">Risk</span></div>
+          <h3 class="font-bold text-[15px]">No refund without filing</h3>
+          <p class="mt-1.5 text-sm" style="color:var(--muted)">If TDS was deducted and you're owed a refund, not filing means forfeiting it — barring a genuine-hardship condonation request.</p>
+        </div>
+      </div>
+
+      <div class="rf-card overflow-hidden">
+        <div class="rf-accentbar" style="background:#e11d48"></div>
+        <div class="p-5">
+          <div class="flex items-center gap-2 mb-2"><span class="badge badge-error badge-soft font-semibold">Extreme case</span></div>
+          <h3 class="font-bold text-[15px]">Prosecution risk (Section 276CC)</h3>
+          <p class="mt-1.5 text-sm" style="color:var(--muted)">Rare for small taxpayers, but willful failure to file with intent to evade tax on large undisclosed income can attract prosecution.</p>
+        </div>
+      </div>
+
+      <div class="rf-card overflow-hidden">
+        <div class="rf-accentbar" style="background:#10b981"></div>
+        <div class="p-5">
+          <div class="flex items-center gap-2 mb-2"><span class="badge badge-success badge-soft font-semibold">Next step</span></div>
+          <h3 class="font-bold text-[15px]">File now as a belated return</h3>
+          <p class="mt-1.5 text-sm" style="color:var(--muted)">Go to the Income Tax e-filing portal (<strong style="color:var(--ink)">incometax.gov.in</strong>) and file before <strong style="color:var(--ink)">31 December 2026</strong> — every extra day adds more 234A interest and risk.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========= CONTENT: 8. FOOTER ========= -->
+  <footer class="pt-8 mt-6 border-t text-xs" style="border-color:var(--line);color:var(--muted)">
+    Indian Income-tax Act, 1961 — Sections 139(1), 139(4), 139(8A), 234A, 234F, 276CC, and Section 80 (loss carry-forward). Figures reflect FY 2025-26 (AY 2026-27) as of July 2026; verify against the latest Finance Act before relying on this for a filing decision.
+  </footer>
+
+</main>
+
+<!-- FIXED: Mermaid init — do not change theme/config per flow -->
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.15.0/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({
+    startOnLoad: true,
+    securityLevel: "strict",
+    theme: "base",
+    fontFamily: "Inter, sans-serif",
+    flowchart: { curve: "basis", nodeSpacing: 45, rankSpacing: 55, padding: 12 },
+    themeVariables: {
+      primaryColor: "#ffffff",
+      primaryTextColor: "#1a1a2e",
+      primaryBorderColor: "#d7d9e0",
+      lineColor: "#9aa1b1",
+      edgeLabelBackground: "#ffffff",
+      fontSize: "14px"
+    }
+  });
+</script>
